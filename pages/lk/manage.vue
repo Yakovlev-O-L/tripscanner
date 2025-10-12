@@ -58,7 +58,13 @@ const clearForm = () => {
   tempHiking.value = {} as Hiking
 }
 const handleSubmit = async () => {
-  console.log('handleSubmit')
+  if (tempHiking.value?.id) {
+    // update element
+    const data = await $fetch('/api/hiking', {method:'PUT', body: tempHiking.value})
+    console.log(data)
+  } else {
+    // new element
+  }
 }
 const makeTitleEn = (e:Event)=>{
   tempHiking.value.title_en = translit(tempHiking.value.title)

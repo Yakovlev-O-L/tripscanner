@@ -1,6 +1,5 @@
 <template>
-  <MainPageTitle></MainPageTitle>
-  <MainPageHiking :data="data"></MainPageHiking>
+  <MainPageTitle></MainPageTitle> 
 </template>
 
 <script setup lang="ts">

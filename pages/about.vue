@@ -1,0 +1,3 @@
+<template>
+    Мы классные
+</template>
