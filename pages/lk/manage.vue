@@ -1,6 +1,6 @@
 <template>
   Admin page
-  <form @submit.prevent="handleSubmit" style="display:flex; flex-direction:column; width: 500px; gap:5px">
+  <form @submit.prevent="handleSubmit" style="display:flex; flex-direction:column; width: 500px; gap:5px; margin: 0 auto;">
     <input type="text" @input="makeTitleEn" v-model="tempHiking.title" placeholder="title">
     <input type="text" v-model="tempHiking.title_en" placeholder="title_en">
     <input type="text" v-model="tempHiking.description" placeholder="description">
