@@ -1,5 +1,5 @@
 <template>
-  <div class="tabs" v-if="!userStore.user">
+  <div class="tabs" v-if="!userStore.user" style="margin: 132px auto 0;">
     <input type="radio" id="tab-login" name="tab-group" checked @click="isAuth=true">
     <label for="tab-login" style="width:81px" class="tab-title">Вход</label>
     <input type="radio" id="tab-register" name="tab-group" @click="isAuth=false">
@@ -29,6 +29,10 @@
         </form>
       </div>
     </div>
+  </div>
+  <div v-else style="margin: 132px auto 0;">
+    <NuxtLink to="/lk/manage">Tours</NuxtLink>
+    <button style="border: 1px solid grey; border-radius: 10px; display: block; max-width: 200px;" @click="userStore.logOut">Exit</button>
   </div>
 </template>
 

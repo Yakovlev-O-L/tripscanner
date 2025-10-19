@@ -1,9 +1,11 @@
 <template>
   Admin page
-  <form @submit.prevent="handleSubmit" style="display:flex; flex-direction:column; width: 500px; gap:5px; margin: 0 auto;">
+  <form @submit.prevent="handleSubmit" style="display:flex; flex-direction:column; width: 500px; gap:5px; margin: 132px auto 0;">
     <input type="text" @input="makeTitleEn" v-model="tempHiking.title" placeholder="title">
     <input type="text" v-model="tempHiking.title_en" placeholder="title_en">
-    <input type="text" v-model="tempHiking.description" placeholder="description">
+    <p>description</p>
+    <EditorComponent v-model="tempHiking.description" />
+    {{ tempHiking.description }}
     <input type="text" v-model="tempHiking.meta_title" placeholder="meta_title">
     <input type="text" v-model="tempHiking.meta_description" placeholder="meta_description">
     <input type="text" v-model="tempHiking.meta_keywords" placeholder="meta_keywords">
@@ -24,6 +26,7 @@
 
 <script setup lang="ts">
 import { translit } from '@@/lib/translit'
+
 const userStore = useUser()
 type Hiking = {
   id?:number
@@ -51,6 +54,7 @@ if (!userStore.user) {
 const route = useRoute()
 const num = route.query.page ? +route.query.page : 1
 const {data} = await useFetch(`/api/hiking/pagination/${num}`)
+
 const toManage = (el:any) => {
   tempHiking.value = el as Hiking
 }
@@ -60,6 +64,7 @@ const clearForm = () => {
 const handleSubmit = async () => {
   if (tempHiking.value?.id) {
     // update element
+    tempHiking.value.description.replaceAll('<p></p>', 'br')
     const data = await $fetch('/api/hiking', {method:'PUT', body: tempHiking.value})
     console.log(data)
   } else {
