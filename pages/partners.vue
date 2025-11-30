@@ -1,0 +1,3 @@
+<template>
+    Для партнеров
+</template>

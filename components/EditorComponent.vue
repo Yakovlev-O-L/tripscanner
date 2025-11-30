@@ -192,7 +192,7 @@ export default {
       background-color: var(--white);
       color: var(--purple);
 }
-.floating-menu button.is-active      :hover {
+.floating-menu button.is-active:hover {
         color: var(--purple-contrast);
       }
   
